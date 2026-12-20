@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicPath | Sign In</title>
+<link rel="stylesheet" href="css/global.css" />
+<link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="nav-brand"><span class="mark">CivicPath</span><span class="tagline">One task. One personalized path.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="task.html">Start a Task</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="documents-library.html">My Documents</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span data-auth-slot></span>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="auth-shell">
+    <div class="auth-card">
+      <h1>Sign in to CivicPath</h1>
+      <p class="muted">Track your civic tasks, documents, and progress.</p>
+      <form id="login-form">
+        <div class="field">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="you@example.com" required />
+        </div>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" placeholder="••••••••" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-block" id="signin-btn">Sign In</button>
+      </form>
+      <div class="auth-divider">or</div>
+      <button class="btn btn-outline btn-block" id="demo-btn">Continue as Demo User</button>
+      <p class="civicpath-note" style="margin-top:16px;">This is a hackathon prototype. Sign-in is simulated — no real credentials are transmitted.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="mark">CivicPath</div><p class="footer-tagline">One task. One personalized path.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="services.html">Services</a><a href="task.html">Start a Task</a><a href="dashboard.html">Dashboard</a><a href="about.html">About CivicPath</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="login.html">Sign In</a><a href="documents-library.html">My Documents</a><a href="admin.html">CivicPath Admin</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CivicPath. Not a government entity.</span><span>Guidance only — always confirm with official sources.</span></div>
+  </div>
+</footer>
+
+<script src="js/api/api.js"></script>
+<script src="js/mock/services-data.js"></script>
+<script src="js/mock/task-data.js"></script>
+<script src="js/mock/document-data.js"></script>
+<script src="js/mock/workflow-data.js"></script>
+<script src="js/mock/user-data.js"></script>
+<script src="js/api/auth-api.js"></script>
+<script src="js/api/services-api.js"></script>
+<script src="js/api/tasks-api.js"></script>
+<script src="js/api/documents-api.js"></script>
+<script src="js/api/workflow-api.js"></script>
+<script src="js/api/progress-api.js"></script>
+<script src="js/api/admin-api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/global.js"></script>
+<script>
+  document.getElementById("login-form").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const btn = document.getElementById("signin-btn");
+    btn.disabled = true; btn.textContent = "Signing in...";
+    try {
+      await login(document.getElementById("email").value, document.getElementById("password").value);
+      window.location.href = "dashboard.html";
+    } catch (err) {
+      showToast(err.message || "Sign in failed. Please try again.", "error");
+      btn.disabled = false; btn.textContent = "Sign In";
+    }
+  });
+  document.getElementById("demo-btn").addEventListener("click", async () => {
+    await loginAsDemoUser();
+    window.location.href = "dashboard.html";
+  });
+</script>
+</body>
+</html>

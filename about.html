@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicPath | About</title>
+<link rel="stylesheet" href="css/global.css" />
+<link rel="stylesheet" href="css/landing.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="nav-brand"><span class="mark">CivicPath</span><span class="tagline">One task. One personalized path.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="task.html">Start a Task</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="documents-library.html">My Documents</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span data-auth-slot></span>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <div class="eyebrow">About CivicPath</div>
+    <h1>Government information is scattered. We put it on one path.</h1>
+  </div>
+
+  <div class="container section-tight" style="max-width:760px;">
+    <h2>The fragmentation problem</h2>
+    <p>Documents, forms, fees, eligibility rules, and offices for a single civic task are usually spread across several government websites, department PDFs, and physical offices. A citizen registering a small business, for instance, has to independently discover which department handles it, which documents are required, what order to complete steps in, and where to actually submit anything.</p>
+
+    <h2>CivicPath's approach</h2>
+    <p>CivicPath gathers, structures, and presents relevant civic-service information for a specific goal, in a specific location. It identifies required documents, forms, departments, offices, eligibility, fees, prerequisites, application links, dependencies, and process order — then turns that into one personalized, actionable workflow.</p>
+
+    <h2>Personalized workflows</h2>
+    <p>Rather than a generic checklist, CivicPath builds a dependency graph tailored to what you've already provided. Steps unlock as their prerequisites are met, and the path adjusts as documents are verified.</p>
+
+    <h2>Document assistance</h2>
+    <p>Uploaded documents are checked against what a service actually requires, with clear status: verified, needs review, or missing — never a black box.</p>
+
+    <h2>Official sources, always visible</h2>
+    <p>Every requirement links back to where it came from: a department, an official portal, and a last-verified date. CivicPath distinguishes its own guidance from official government information, and is not a government department.</p>
+
+    <h2>User control</h2>
+    <p>CivicPath prepares forms and organizes information — it never submits an application on a citizen's behalf. Final submission always happens on the official government portal, by the user.</p>
+
+    <h2>Administrative validation</h2>
+    <p>Because government procedures change, an admin view lets CivicPath's team track which services are verified, which need re-checking, and which sources have gone stale.</p>
+
+    <h2>What's next</h2>
+    <p>This prototype runs on structured mock data behind a clean API layer, built so real government open-data APIs, official portals, OCR/document-processing services, and a production database can be connected later without changing this interface.</p>
+  </div>
+
+  <div class="container section-tight">
+    <div class="cta-band">
+      <h2>See it for yourself</h2>
+      <p>Walk through a real civic task from goal to completion.</p>
+      <a href="task.html" class="btn btn-accent">Start a Civic Task</a>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="mark">CivicPath</div><p class="footer-tagline">One task. One personalized path.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="services.html">Services</a><a href="task.html">Start a Task</a><a href="dashboard.html">Dashboard</a><a href="about.html">About CivicPath</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="login.html">Sign In</a><a href="documents-library.html">My Documents</a><a href="admin.html">CivicPath Admin</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CivicPath. Not a government entity.</span><span>Guidance only — always confirm with official sources.</span></div>
+  </div>
+</footer>
+
+<script src="js/api/api.js"></script>
+<script src="js/mock/services-data.js"></script>
+<script src="js/mock/task-data.js"></script>
+<script src="js/mock/document-data.js"></script>
+<script src="js/mock/workflow-data.js"></script>
+<script src="js/mock/user-data.js"></script>
+<script src="js/api/auth-api.js"></script>
+<script src="js/api/services-api.js"></script>
+<script src="js/api/tasks-api.js"></script>
+<script src="js/api/documents-api.js"></script>
+<script src="js/api/workflow-api.js"></script>
+<script src="js/api/progress-api.js"></script>
+<script src="js/api/admin-api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/global.js"></script>
+</body>
+</html>

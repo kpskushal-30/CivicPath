@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicPath | Start a Task</title>
+<link rel="stylesheet" href="css/global.css" />
+<link rel="stylesheet" href="css/forms.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="nav-brand"><span class="mark">CivicPath</span><span class="tagline">One task. One personalized path.</span></a>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="services.html">Services</a></li>
+      <li><a href="task.html">Start a Task</a></li>
+      <li><a href="dashboard.html">Dashboard</a></li>
+      <li><a href="documents-library.html">My Documents</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span data-auth-slot></span>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container page-head">
+    <div class="eyebrow">Step 1 of 4 — Task intake</div>
+    <h1>What do you need to get done?</h1>
+    <p>Describe your goal in plain language, or pick a service directly. CivicPath will build a personalized path from official government requirements.</p>
+  </div>
+
+  <div class="container" style="padding-bottom:60px;">
+    <form class="intake-box" id="intake-form">
+      <div class="field">
+        <label for="goal-text">Describe your goal</label>
+        <textarea id="goal-text" class="intake-textarea" placeholder="I want to register a small business in Mumbai."></textarea>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="state-select">State</label>
+          <select id="state-select">
+            <option value="Maharashtra">Maharashtra</option>
+            <option value="Karnataka">Karnataka</option>
+            <option value="Delhi">Delhi</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="city-input">City</label>
+          <input type="text" id="city-input" value="Mumbai" placeholder="e.g. Mumbai" />
+        </div>
+        <div class="field">
+          <label for="authority-input">Local Authority</label>
+          <input type="text" id="authority-input" placeholder="e.g. Municipal Corporation" />
+        </div>
+        <div class="field">
+          <label for="service-type-select">Service Type</label>
+          <select id="service-type-select">
+            <option value="">Any</option>
+            <option value="Business">Business</option>
+            <option value="Personal">Personal</option>
+            <option value="Property">Property</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Or choose a suggested service</label>
+        <div id="suggested-services" class="suggested-services"></div>
+      </div>
+
+      <button type="submit" class="btn btn-primary" id="build-path-btn">Build My Path</button>
+    </form>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand"><div class="mark">CivicPath</div><p class="footer-tagline">One task. One personalized path.</p></div>
+      <div class="footer-col"><h4>Platform</h4><a href="services.html">Services</a><a href="task.html">Start a Task</a><a href="dashboard.html">Dashboard</a><a href="about.html">About CivicPath</a></div>
+      <div class="footer-col"><h4>Account</h4><a href="login.html">Sign In</a><a href="documents-library.html">My Documents</a><a href="admin.html">CivicPath Admin</a></div>
+    </div>
+    <div class="footer-bottom"><span>© 2026 CivicPath. Not a government entity.</span><span>Guidance only — always confirm with official sources.</span></div>
+  </div>
+</footer>
+
+<script src="js/api/api.js"></script>
+<script src="js/mock/services-data.js"></script>
+<script src="js/mock/task-data.js"></script>
+<script src="js/mock/document-data.js"></script>
+<script src="js/mock/workflow-data.js"></script>
+<script src="js/mock/user-data.js"></script>
+<script src="js/api/auth-api.js"></script>
+<script src="js/api/services-api.js"></script>
+<script src="js/api/tasks-api.js"></script>
+<script src="js/api/documents-api.js"></script>
+<script src="js/api/workflow-api.js"></script>
+<script src="js/api/progress-api.js"></script>
+<script src="js/api/admin-api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/global.js"></script>
+<script src="js/pages/task.js"></script>
+</body>
+</html>

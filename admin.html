@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>CivicPath | Admin</title>
+<link rel="stylesheet" href="css/global.css" />
+<link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site-header">
+  <div class="nav">
+    <a href="index.html" class="nav-brand"><span class="mark">CivicPath</span><span class="tagline">Admin</span></a>
+    <ul class="nav-links">
+      <li><a href="dashboard.html">Citizen View</a></li>
+      <li><a href="admin.html" class="active">Admin</a></li>
+    </ul>
+    <div class="nav-actions">
+      <span data-auth-slot></span>
+      <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span></button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="admin-shell container">
+    <aside class="admin-side">
+      <div class="a-brand">CivicPath Admin</div>
+      <nav>
+        <a href="admin.html" class="active">Services &amp; Sources</a>
+        <a href="dashboard.html">Back to Citizen App</a>
+      </nav>
+    </aside>
+
+    <div class="admin-main">
+      <h1>Service &amp; Source Validation</h1>
+      <p>Review verification status, resolve outdated information, and edit service records.</p>
+
+      <div class="admin-stat-row" id="admin-stat-row"></div>
+
+      <div class="filter-row">
+        <input type="search" id="admin-search" placeholder="Search services or departments..." style="max-width:260px;" />
+        <select id="admin-status-filter">
+          <option value="all">All statuses</option>
+          <option value="verified">Verified</option>
+          <option value="review">Needs Verification</option>
+          <option value="outdated">Outdated</option>
+        </select>
+      </div>
+
+      <div id="admin-table-wrap" class="table-wrap"></div>
+    </div>
+  </div>
+</main>
+
+<div class="edit-modal-overlay" id="edit-modal-overlay">
+  <div class="edit-modal">
+    <div class="edit-modal-head">
+      <h3 id="edit-modal-title">Edit Service</h3>
+      <button class="step-panel-close" id="edit-modal-close" aria-label="Close">✕</button>
+    </div>
+    <form id="edit-form">
+      <div class="field"><label for="edit-name">Service name</label><input type="text" id="edit-name" /></div>
+      <div class="field"><label for="edit-department">Department</label><input type="text" id="edit-department" /></div>
+      <div class="field"><label for="edit-summary">Description</label><textarea id="edit-summary" rows="3"></textarea></div>
+      <div class="field"><label for="edit-documents">Required documents (comma-separated)</label><input type="text" id="edit-documents" /></div>
+      <div class="field-row">
+        <div class="field"><label for="edit-fee">Fee</label><input type="text" id="edit-fee" /></div>
+        <div class="field"><label for="edit-processing-time">Processing time</label><input type="text" id="edit-processing-time" /></div>
+      </div>
+      <div class="field"><label for="edit-source-url">Official source URL</label><input type="text" id="edit-source-url" /></div>
+      <div style="display:flex; gap:10px; justify-content:flex-end;">
+        <button type="button" class="btn btn-ghost" id="edit-modal-close-2" onclick="document.getElementById('edit-modal-overlay').classList.remove('open')">Cancel</button>
+        <button type="submit" class="btn btn-primary" id="edit-save-btn">Save Changes</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom"><span>© 2026 CivicPath Admin.</span><span>Changes here affect what citizens see across the platform.</span></div>
+  </div>
+</footer>
+
+<script src="js/api/api.js"></script>
+<script src="js/mock/services-data.js"></script>
+<script src="js/mock/task-data.js"></script>
+<script src="js/mock/document-data.js"></script>
+<script src="js/mock/workflow-data.js"></script>
+<script src="js/mock/user-data.js"></script>
+<script src="js/api/auth-api.js"></script>
+<script src="js/api/services-api.js"></script>
+<script src="js/api/tasks-api.js"></script>
+<script src="js/api/documents-api.js"></script>
+<script src="js/api/workflow-api.js"></script>
+<script src="js/api/progress-api.js"></script>
+<script src="js/api/admin-api.js"></script>
+<script src="js/auth.js"></script>
+<script src="js/global.js"></script>
+<script src="js/pages/admin.js"></script>
+</body>
+</html>
